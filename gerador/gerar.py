@@ -4,7 +4,7 @@
 Uso:  python3 gerador/gerar.py [AAAA-MM-DD]
 Sem data: usa amanhã (fuso America/Sao_Paulo), que é o dia em que o vídeo será publicado às 9h.
 
-Saída: fila/AAAA-MM-DD.mp4 e fila/AAAA-MM-DD.json (título, descrição, tags, status).
+Saída: fila/AAAA-MM-DD.mp4, .jpg (capa) e .json (título, descrição, tags, status).
 """
 import json, os, sys, subprocess, tempfile, datetime, random
 from zoneinfo import ZoneInfo
@@ -66,9 +66,31 @@ subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', video_tmp, '-i', wav, '-map
 os.replace(final_tmp, os.path.join(FILA, f'{data}.mp4'))
 
 P, V = tema['perde'].capitalize(), tema['vence'].capitalize()
-titulo = tema.get('titulo') or f'{P} vs {V} 🪜 Quem chega ao topo? #shorts'
+ap, av = tema.get('g_perde', 'a'), tema.get('g_vence', 'a')
+titulos = [
+    f'{ap.upper()} {P.lower()} começou na frente… olha o final 😳 #shorts',
+    f'{P} vs {V}: quem chega no topo? 🪜 #shorts',
+    f'Ninguém esperava esse final 😱 {P} vs {V} #shorts',
+    f'Por que {ap} {P.lower()} SEMPRE perde 💀 #shorts',
+    f'Assista até o final… {P} vs {V} 🔥 #shorts',
+    f'{ap.upper()} {P.lower()} correu… {av} {V.lower()} chegou 🏆 #shorts',
+]
+ganchos = [
+    'COMEÇOU NA FRENTE…\nOLHA O FINAL',
+    'NINGUÉM ESPERAVA\nESSE FINAL',
+    'QUEM CHEGA\nNO TOPO?',
+    'ASSISTA\nATÉ O FIM',
+    f'{ap.upper()} {P.upper()}\nNÃO AGUENTOU',
+    'SÓ UM CHEGA\nNO DEGRAU 20',
+]
+k = rnd.randrange(len(titulos))
+titulo = tema.get('titulo') or titulos[k]
+gancho = ganchos[rnd.randrange(len(ganchos))]
+capa_tmp = os.path.join(tmp, 'capa.jpg')
+subprocess.run([sys.executable, os.path.join(AQUI, 'capa.py'), capa_tmp, gancho], env=env, check=True)
+os.replace(capa_tmp, os.path.join(FILA, f'{data}.jpg'))
 descricao = (
-    f'{P} começa na frente… mas {V.lower()} é quem chega ao degrau 20. 🪜\n\n'
+    f'{ap.upper()} {P.lower()} começa na frente… mas {av} {V.lower()} é quem chega ao degrau 20. 🪜\n\n'
     f'{tema.get("frase", "Não é sobre velocidade, é sobre constância.")}\n\n'
     '👉 Se inscreve e ativa o sininho pra ver o próximo duelo amanhã.\n\n'
     f'#shorts #motivacao #disciplina #{tema["perde"].lower().replace(" ", "")} #{tema["vence"].lower().replace(" ", "")} #mentalidade'
@@ -80,6 +102,7 @@ meta = {
     'titulo': titulo[:100],
     'descricao': descricao,
     'tags': ['shorts', 'motivação', 'disciplina', 'mentalidade', tema['perde'].lower(), tema['vence'].lower(), 'animação'],
+    'capa': f'fila/{data}.jpg',
     'status': 'pendente',
 }
 json.dump(meta, open(meta_path, 'w'), ensure_ascii=False, indent=2)
