@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
 # Monta o vídeo final a partir de: narração (mp3), roteiro (1 frase por linha) e motor/shotsN.js (1 plano por frase).
 # Uso: produzir.sh <pasta_trabalho> <shotsN.js> <narracao.mp3> <roteiro.txt> [splits]
-#   splits (opcional): "3:e" = a frase 3 (contando do 0) ganha um 2º plano a partir da palavra "e"
+#   splits (opcional): "0:dorme,3:e" = novo plano a partir dessa palavra da frase (ver scripts/timeline.py)
 # Variáveis da trilha (opcionais): CREEPY="início da frase onde a música fica sinistra", REV="início da frase da revelação", RUMBLE="frase1|frase2"
-# Saída: <pasta_trabalho>/final.mp4 (25s, 1080x1920)
+# Saída: <pasta_trabalho>/final.mp4 (1080x1920, duração = narração + 0,4s)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 PROD="$(realpath -m "$1")"; SHOTS="$2"; MP3="$(realpath "$3")"; ROT="$(realpath "$4")"; SPLITS="${5:-}"
 mkdir -p "$PROD"; cd "$PROD"
 [ -d "$HERE/motor/node_modules/three" ] || (cd "$HERE/motor" && npm ci --silent >/dev/null 2>&1 || npm i --silent three@0.170.0 playwright@1.63.0 @fontsource/lilita-one >/dev/null)
-ffmpeg -v error -y -i "$MP3" -ar 44100 -ac 1 narracao.wav
+ffmpeg -v error -y -i "$MP3" -af "silenceremove=start_periods=1:start_threshold=-45dB" -ar 44100 -ac 1 narracao.wav
 python3 "$HERE/scripts/align.py" narracao.wav "$ROT" tempos.json
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 narracao.wav)
-T=$(python3 -c "print(max(25.0, round($DUR+3.0,1)))")
+# vídeo termina logo após a última palavra (final em loop, sem tela preta). Defina T=... para forçar outra duração.
+T=${T:-$(python3 -c "print(round($DUR+0.4,2))")}
 python3 "$HERE/scripts/timeline.py" tempos.json timeline.json "$T" "$SPLITS"
 N=$(python3 -c "import json;print(len(json.load(open('timeline.json'))['shots']))")
 # render em 3 processos paralelos (o último plano, que é o mais longo, fica sozinho)

@@ -24,7 +24,7 @@ mel=[76,74,72,74,76,76,76,None, 74,74,74,None, 76,79,79,None, 76,74,72,74,76,76,
 mel=[76,None,72,None,74,76,71,None,72,None,69,None,71,72,74,None,76,None,77,76,74,None,72,71,69,None,None,None,None,None,None,None]
 beat=60/72/2
 import os
-end_music=[l for l in d if l['line'].startswith(os.environ.get('ENDM','Boa noite'))][0]['s']-0.15 if os.environ.get('ENDM','Boa noite')!='none' else T-1.5
+end_music=[l for l in d if l['line'].startswith(os.environ.get('ENDM','Boa noite'))][0]['s']-0.15 if os.environ.get('ENDM','Boa noite')!='none' else T
 import os
 creepy=[l for l in d if l['line'].startswith(os.environ.get('CREEPY','Naquela noite'))][0]['s']
 t=0.4; k=0
