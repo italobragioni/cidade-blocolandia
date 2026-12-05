@@ -1,0 +1,19 @@
+{
+  "voz": {
+    "nome": "Matheus - Friendly and Energetic",
+    "voice_id": "36rVQA1AOIPwpA3Hg1tC",
+    "model_id": "eleven_v4"
+  },
+  "historias": [
+    {
+      "data": "2026-12-05",
+      "horario": "18:00",
+      "titulo": "Os cachorros e o bueiro",
+      "shots": "shots5.js",
+      "cenarios": [
+        "dogN"
+      ],
+      "resumo": "Cachorros latem toda noite pro bueiro; na verdade latiam pro monstro que mora debaixo da casa do narrador."
+    }
+  ]
+}
