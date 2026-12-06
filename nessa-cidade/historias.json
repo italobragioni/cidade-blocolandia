@@ -14,6 +14,17 @@
         "dogN"
       ],
       "resumo": "Cachorros latem toda noite pro bueiro; na verdade latiam pro monstro que mora debaixo da casa do narrador."
+    },
+    {
+      "data": "2026-12-06",
+      "horario": "09:00",
+      "titulo": "O último pão",
+      "shots": "shots7.js",
+      "cenarios": [
+        "padaria",
+        "quartoF"
+      ],
+      "resumo": "Ninguém compra o último pão da padaria; o narrador pega e come. De noite o Homem de Farinha (monstro padeiro) bate na janela: o pão era o jantar dele."
     }
   ]
 }
