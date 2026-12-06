@@ -25,6 +25,16 @@
         "quartoF"
       ],
       "resumo": "Ninguém compra o último pão da padaria; o narrador pega e come. De noite o Homem de Farinha (monstro padeiro) bate na janela: o pão era o jantar dele."
+    },
+    {
+      "data": "2026-12-06",
+      "horario": "18:00",
+      "titulo": "O número 31",
+      "shots": "shots8.js",
+      "cenarios": [
+        "salaChamada"
+      ],
+      "resumo": "Na chamada ninguém responde o número 31 (Bento); a turma só tem 30. O narrador responde 'presente' e Bento, o aluno cinzento de pescoço comprido, se levanta da carteira do fundo: ninguém respondia pra não deixar ele voltar."
     }
   ]
 }
