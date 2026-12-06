@@ -3,7 +3,7 @@
 # Uso: produzir.sh <pasta_trabalho> <shotsN.js> <narracao.mp3> <roteiro.txt> [splits]
 #   splits (opcional): "0:dorme,3:e" = novo plano a partir dessa palavra da frase (ver scripts/timeline.py)
 # Variáveis da trilha (opcionais): CREEPY="início da frase onde a música fica sinistra", REV="início da frase da revelação", RUMBLE="frase1|frase2"
-# Saída: <pasta_trabalho>/final.mp4 (1080x1920, duração = narração + 0,4s)
+# Saída: <pasta_trabalho>/final.mp4 (1080x1920, duração = narração + 1,0s)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 PROD="$(realpath -m "$1")"; SHOTS="$2"; MP3="$(realpath "$3")"; ROT="$(realpath "$4")"; SPLITS="${5:-}"
@@ -12,8 +12,8 @@ mkdir -p "$PROD"; cd "$PROD"
 ffmpeg -v error -y -i "$MP3" -af "silenceremove=start_periods=1:start_threshold=-45dB" -ar 44100 -ac 1 narracao.wav
 python3 "$HERE/scripts/align.py" narracao.wav "$ROT" tempos.json
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 narracao.wav)
-# vídeo termina logo após a última palavra (final em loop, sem tela preta). Defina T=... para forçar outra duração.
-T=${T:-$(python3 -c "print(round($DUR+0.4,2))")}
+# vídeo termina ~1s após a última palavra (final fechado segura o último plano, sem tela preta). Defina T=... para forçar outra duração.
+T=${T:-$(python3 -c "print(round($DUR+1.0,2))")}
 python3 "$HERE/scripts/timeline.py" tempos.json timeline.json "$T" "$SPLITS"
 N=$(python3 -c "import json;print(len(json.load(open('timeline.json'))['shots']))")
 # render em 3 processos paralelos (o último plano, que é o mais longo, fica sozinho)
