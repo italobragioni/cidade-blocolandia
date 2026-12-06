@@ -4,15 +4,15 @@ Postagem: 2 por dia, 09:00 e 18:00 (America/Sao_Paulo), canal Cidade Blocolândi
 Voz FIXA: ElevenLabs "Matheus - Friendly and Energetic" (voice_id 36rVQA1AOIPwpA3Hg1tC), modelo eleven_v4, 1 take.
 
 ## Receita de retenção (tirada dos virais "A cidade dos monstros", "Achado não é roubado", "O meu avô")
-Meta: assistirem até o fim (vídeos de ~60s). Regras obrigatórias:
+Meta: assistirem até o fim e o vídeo dar replay (loop). Regras obrigatórias:
 
 1. **Gancho em 1 segundo.** A 1ª frase é "Nessa cidade, <regra absurda e concreta>" (ex.: "todo mundo é monstro... menos eu", "achado não é roubado", "o meu avô tem cem cicatrizes"). A voz começa no 0,0s (o produzir.sh corta o silêncio inicial) e o 1º plano já mostra a coisa estranha em close, com movimento. Nada de plano aberto parado no início.
 2. **Mundo com detalhes específicos.** 1–2 detalhes concretos e engraçados do dia a dia da regra (a diretora roxa do tamanho de um armário, o almoço de sexta, a máscara pendurada atrás da porta). Narrador criança, 1ª pessoa, frases curtas e faladas.
 3. **Uma virada que muda tudo.** A penúltima frase revela o que estava escondido e muda o sentido da 1ª frase (o monstro era outro, quem parecia vilão protegia, o narrador era o diferente).
-4. **Final fechado, igual aos virais de referência.** A história termina de verdade: a última frase é o desfecho/punchline completo, curto e forte (ex.: "...e foi aí que eu entendi: o monstro da cidade era eu."). NADA de final vago ou frase incompleta (proibido "E é por isso que..." e qualquer gancho que emenda na 1ª frase). O último plano mostra o desfecho (monstro/rosto) e segura ~1s depois da última palavra. Sem tela preta, sem "se inscreve" falado.
+4. **Final em loop.** A última frase fica incompleta e emenda na 1ª: "E é por isso que..." → "Nessa cidade, ...". Sem tela preta, sem "se inscreve" falado; o vídeo termina 0,4s depois da última palavra.
 5. **Corte a cada ~1,5–2,5s.** Nenhum plano passa de 2,6s (só o da revelação pode ter até 3s). Use splits para abrir planos no meio da frase. Alterne close de rosto/expressão, plano aberto e detalhe.
 6. **Legenda palavra por palavra** (automática no timeline.py), no meio da tela.
-7. **Duração: 55–62s** (~16–22 frases curtas, ~150–170 palavras). Estrutura: gancho ("Nessa cidade, ...") → mundo e regra com detalhes → o narrador quebra a regra / incidente → escalada em 2–3 momentos de tensão → virada que muda o sentido da 1ª frase → desfecho fechado. Com cortes a cada ~1,5–2,5s isso dá ~28–36 planos.
+7. **Duração: 20–30s** (6–9 frases). Quanto mais curto com a mesma história, maior a retenção.
 8. **Rostos expressivos**: medo (scared/cry), raiva, sorriso estranho. O monstro aparece de verdade na revelação, grande e perto da câmera.
 
 ### Título
