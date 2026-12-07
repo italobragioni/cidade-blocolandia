@@ -45,6 +45,16 @@
         "quartoArm"
       ],
       "resumo": "Todo mundo dá boa noite pro guarda-roupa (até o pai ranzinza). O narrador acha bobeira e não fala; às 3h batem de dentro do armário e sai o Seu Armário (monstro de muitos olhos amarelos, casaco e cabide na cabeça): o boa noite era pra ele saber que a casa ainda estava acordada."
+    },
+    {
+      "data": "2026-12-07",
+      "horario": "18:00",
+      "titulo": "O pano do espelho",
+      "shots": "shots10.js",
+      "cenarios": [
+        "banheiro"
+      ],
+      "resumo": "Todo espelho da cidade fica coberto com um pano (o do banheiro tem florzinha e a mãe amarra com dois nós). No dia da foto da escola o narrador levanta o pano: o reflexo não pisca, não copia a mão e sorri; vira um monstro de olhos pretos e boca enorme saindo do espelho: o pano é pra ele não ver a gente."
     }
   ]
 }
