@@ -35,6 +35,16 @@
         "salaChamada"
       ],
       "resumo": "Na chamada ninguém responde o número 31 (Bento); a turma só tem 30. O narrador responde 'presente' e Bento, o aluno cinzento de pescoço comprido, se levanta da carteira do fundo: ninguém respondia pra não deixar ele voltar."
+    },
+    {
+      "data": "2026-12-07",
+      "horario": "09:00",
+      "titulo": "Boa noite, seu Armário",
+      "shots": "shots9.js",
+      "cenarios": [
+        "quartoArm"
+      ],
+      "resumo": "Todo mundo dá boa noite pro guarda-roupa (até o pai ranzinza). O narrador acha bobeira e não fala; às 3h batem de dentro do armário e sai o Seu Armário (monstro de muitos olhos amarelos, casaco e cabide na cabeça): o boa noite era pra ele saber que a casa ainda estava acordada."
     }
   ]
 }

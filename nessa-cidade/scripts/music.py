@@ -51,6 +51,10 @@ for key,g in ([('Ele toca de hora',0.22),('O sino tocou',0.3)] if not os.environ
 if not os.environ.get('NOBELLS'):
     l=[x for x in d if x['line'].startswith('Alguém bateu')][0]
     for dt in (0.95,1.25): add(knock(),l['s']+dt,0.35)
+# KNOCK="início da frase:dt1,dt2,dt3|..." = batidas de porta nesses instantes (s) depois do início da frase
+for item in [k for k in os.environ.get('KNOCK','').split('|') if k]:
+    key,dts=item.rsplit(':',1); l=[x for x in d if x['line'].startswith(key)][0]
+    for dt in dts.split(','): add(knock(),l['s']+float(dt),0.35)
 for key in [k for k in os.environ.get('RUMBLE','').split('|') if k]:
     l=[x for x in d if x['line'].startswith(key)][0]; add(bell(41,5),l['s'],0.35)
 out=out/np.max(np.abs(out))*0.6
