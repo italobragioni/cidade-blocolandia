@@ -20,8 +20,13 @@ Formato dos virais: curto, misterioso, sem entregar a virada, + "| animação ro
 Ex.: "Os cachorros sabiam 😱 | animação roblox", "A cidade dos monstros 👹 | animação roblox", "Ninguém dorme aqui 😨 | animação roblox".
 Descrição: 1 linha de gancho + "👉 Se inscreve pra ouvir a próxima história de Nessa cidade." + #shorts #terror #historiasdeterror #animacao #roblox #nessacidade
 
-### Capa (capa.mjs)
-Quadro do momento mais forte (monstro perto + rosto assustado do narrador), texto de 2–4 palavras em 2 linhas no topo, última linha em amarelo, curiosidade sem spoiler ("OS CACHORROS / SABIAM...", "NÃO TIRA / A MÁSCARA", "ELE VOLTOU..."). Confira a imagem: monstro e rosto visíveis, nada tapando o texto.
+### Capa (capa.mjs) — estilo chamativo, obrigatório
+O capa.mjs já aplica: cores fortes, vinheta vermelha, texto GIGANTE (linha 1 branca, linha 2 amarela com brilho vermelho) e, se receber alvo, círculo vermelho + seta no monstro. Modelos: `fila-nessa/2026-12-0*-capa2.jpg`.
+1. Escolha o quadro mais forte: monstro GRANDE e de frente (olhos/dentes visíveis), de preferência com o rosto assustado do narrador junto. Use `still.mjs` nos últimos planos para comparar.
+2. Texto: 2 linhas, 2–4 palavras no total, curiosidade/proibição sem spoiler ("NÃO MEXA / NOS SAPATOS", "ELE NÃO É / IMAGINÁRIO...", "OS CACHORROS / SABIAM..."). O texto fica no topo; se o rosto do monstro estiver no terço de cima do quadro, use `TEXTO=baixo`.
+3. Gere sem alvo: `SHOTS=shotsN.js node capa.mjs <plano> <u> "LINHA 1|LINHA 2" /tmp/capa.jpg - <zoom> <centroX,centroY>` (zoom 1.1–1.2; centro = onde está o monstro no quadro original).
+4. Olhe a imagem, meça onde está o ROSTO do monstro na capa (x,y de 0 a 1) e gere de novo passando esse alvo no lugar do "-". Confira que o círculo caiu nos olhos/boca do monstro, que a seta não cobre o texto e que nada importante foi cortado. Corrija até ficar certo.
+5. Salve em `fila-nessa/<SLOT>.jpg` e grave no json `capa_params` (plano, u, texto, alvo, texto_pos, zoom, centro).
 
 ## Como produzir um vídeo
 1. Escreva uma história NOVA seguindo a receita (confira `historias.json` para não repetir premissa nem monstro). Salve em `roteiros/<data>-<HH>.txt` (1 frase por linha, sem tags). No texto mandado ao ElevenLabs pode usar tags como `[whispering]` na revelação.
