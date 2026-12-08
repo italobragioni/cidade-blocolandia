@@ -17,9 +17,18 @@
     "chamada",
     "número 31"
   ],
-  "capa": "fila-nessa/2026-12-06-18.jpg",
+  "capa": "fila-nessa/2026-12-06-18-capa2.jpg",
   "status": "publicado",
   "youtube_id": "7NYE4HAlAFM",
   "youtube_url": "https://www.youtube.com/shorts/7NYE4HAlAFM",
-  "capa_ok": true
+  "capa_ok": true,
+  "capa_params": {
+    "plano": 16,
+    "u": 0.7,
+    "texto": "NÃO DIGA|PRESENTE...",
+    "alvo": "0.5,0.73",
+    "texto_pos": "cima",
+    "zoom": 1.15,
+    "centro": "0.45,0.45"
+  }
 }

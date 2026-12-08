@@ -18,9 +18,18 @@
     "batida na porta",
     "monstro na janela"
   ],
-  "capa": "fila-nessa/2026-12-08-09.jpg",
+  "capa": "fila-nessa/2026-12-08-09-capa2.jpg",
   "status": "publicado",
   "youtube_id": "OfNV2jX-h8c",
   "youtube_url": "https://www.youtube.com/watch?v=OfNV2jX-h8c",
-  "capa_ok": true
+  "capa_ok": true,
+  "capa_params": {
+    "plano": 18,
+    "u": 0.7,
+    "texto": "NÃO MEXA|NOS SAPATOS",
+    "alvo": "0.2,0.37",
+    "texto_pos": "cima",
+    "zoom": 1.2,
+    "centro": "0.42,0.6"
+  }
 }

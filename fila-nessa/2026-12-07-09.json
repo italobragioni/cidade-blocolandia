@@ -18,9 +18,18 @@
     "monstro do armário",
     "boa noite"
   ],
-  "capa": "fila-nessa/2026-12-07-09.jpg",
+  "capa": "fila-nessa/2026-12-07-09-capa2.jpg",
   "status": "publicado",
   "youtube_id": "UPH-ATcQbjc",
   "youtube_url": "https://www.youtube.com/shorts/UPH-ATcQbjc",
-  "capa_ok": true
+  "capa_ok": true,
+  "capa_params": {
+    "plano": 14,
+    "u": 0.7,
+    "texto": "NÃO ESQUECE|O BOA NOITE",
+    "alvo": "0.5,0.62",
+    "texto_pos": "cima",
+    "zoom": 1.1,
+    "centro": "0.5,0.55"
+  }
 }

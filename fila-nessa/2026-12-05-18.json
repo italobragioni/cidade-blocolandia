@@ -14,10 +14,19 @@
     "nessa cidade",
     "cachorros"
   ],
-  "capa": "fila-nessa/2026-12-05-18.jpg",
+  "capa": "fila-nessa/2026-12-05-18-capa2.jpg",
   "status": "publicado",
   "splits": "0:dorme,1:latindo,3:e,6:que",
   "youtube_id": "k6tltdYqTjM",
   "youtube_url": "https://www.youtube.com/watch?v=k6tltdYqTjM",
-  "capa_ok": true
+  "capa_ok": true,
+  "capa_params": {
+    "plano": 10,
+    "u": 0.85,
+    "texto": "OS CACHORROS|SABIAM...",
+    "alvo": "0.66,0.48",
+    "texto_pos": "cima",
+    "zoom": 1.15,
+    "centro": "0.64,0.5"
+  }
 }

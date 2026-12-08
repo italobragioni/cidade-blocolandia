@@ -16,9 +16,18 @@
     "padaria",
     "último pão"
   ],
-  "capa": "fila-nessa/2026-12-06-09.jpg",
+  "capa": "fila-nessa/2026-12-06-09-capa2.jpg",
   "status": "publicado",
   "youtube_id": "DeyRv5GMzvc",
   "youtube_url": "https://www.youtube.com/watch?v=DeyRv5GMzvc",
-  "capa_ok": true
+  "capa_ok": true,
+  "capa_params": {
+    "plano": 9,
+    "u": 0.7,
+    "texto": "NÃO PEGA|ESSE PÃO...",
+    "alvo": "0.27,0.5",
+    "texto_pos": "cima",
+    "zoom": 1.1,
+    "centro": "0.5,0.5"
+  }
 }

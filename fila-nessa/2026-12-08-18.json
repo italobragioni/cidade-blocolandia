@@ -18,9 +18,18 @@
     "plot twist",
     "história de terror curta"
   ],
-  "capa": "fila-nessa/2026-12-08-18.jpg",
+  "capa": "fila-nessa/2026-12-08-18-capa2.jpg",
   "status": "publicado",
   "youtube_id": "QjrtV2rycJ0",
   "youtube_url": "https://www.youtube.com/watch?v=QjrtV2rycJ0",
-  "capa_ok": true
+  "capa_ok": true,
+  "capa_params": {
+    "plano": 16,
+    "u": 0.7,
+    "texto": "ELE NÃO É|IMAGINÁRIO...",
+    "alvo": "0.26,0.38",
+    "texto_pos": "cima",
+    "zoom": 1.15,
+    "centro": "0.52,0.58"
+  }
 }

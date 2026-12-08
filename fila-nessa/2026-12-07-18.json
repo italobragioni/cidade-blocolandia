@@ -18,9 +18,18 @@
     "monstro do espelho",
     "pano no espelho"
   ],
-  "capa": "fila-nessa/2026-12-07-18.jpg",
+  "capa": "fila-nessa/2026-12-07-18-capa2.jpg",
   "status": "publicado",
   "youtube_id": "M8KsIAtjP0I",
   "youtube_url": "https://www.youtube.com/shorts/M8KsIAtjP0I",
-  "capa_ok": true
+  "capa_ok": true,
+  "capa_params": {
+    "plano": 13,
+    "u": 0.7,
+    "texto": "NUNCA TIRA|O PANO...",
+    "alvo": "0.36,0.4",
+    "texto_pos": "baixo",
+    "zoom": 1.15,
+    "centro": "0.3,0.33"
+  }
 }
