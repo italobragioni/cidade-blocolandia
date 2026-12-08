@@ -65,6 +65,16 @@
         "entrada"
       ],
       "resumo": "Toda casa deixa sapatinhos vermelhos de laço na porta (o pai engraxa e conversa com eles). O narrador esconde debaixo da cama; de noite batem 3 vezes e o Homem do Saco (altíssimo, chapéu, olhos amarelos, pés enormes descalços) tateia o tapete e aparece na janelinha: os sapatinhos são pra ele achar que já levou a criança daquela casa."
+    },
+    {
+      "data": "2026-12-08",
+      "horario": "18:00",
+      "titulo": "O amigo imaginário",
+      "shots": "shots12.js",
+      "cenarios": [
+        "salaJantar"
+      ],
+      "resumo": "Toda criança tem um amigo imaginário; o do narrador é o Tonho (monstro roxo, mais alto que a porta, dente de tubarão) e a mãe põe prato pra ele, sempre mais cheio. O Tonho diz que cresceu demais pra brincar; no dia seguinte a mãe passa direto pelo narrador e dá bom dia pro Tonho, e a mão dele fica transparente: o Tonho nunca foi o imaginário, o narrador é que era o amigo imaginário do Tonho."
     }
   ]
 }
