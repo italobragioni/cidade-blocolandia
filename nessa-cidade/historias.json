@@ -86,6 +86,17 @@
         "salaNatal"
       ],
       "resumo": "A árvore de Natal tem que ficar do lado de fora; a do narrador fica no quintal presa numa corrente, o pai só enfeita de luva e a mãe deixa biscoito (de manhã só sobra farelo). Num dia de chuva ele arrasta ela pra sala; de madrugada o pisca-pisca acende sozinho, as bolinhas viram olhos e piscam, e a árvore abre uma boca de dentes: nunca foi árvore, a corrente era pra ela não entrar."
+    },
+    {
+      "data": "2026-12-09",
+      "horario": "18:00",
+      "titulo": "A passagem do ônibus",
+      "shots": "shots14.js",
+      "cenarios": [
+        "onibus",
+        "cozinhaDente"
+      ],
+      "resumo": "A passagem do ônibus escolar é um dente de leite (o narrador junta no potinho de margarina, a mãe marca no calendário; o motorista nunca tira o boné e conta os dentes com a unha comprida). Um dia o potinho está vazio e ele entra sem pagar; o ônibus passa direto pela escola, o motorista tira o boné e vira a cabeça pra trás: a boca é cheia de dentinhos de criança. O dente nunca foi a passagem, era pra ele não levar o resto."
     }
   ]
 }
