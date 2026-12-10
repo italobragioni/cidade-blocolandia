@@ -107,6 +107,16 @@
         "cantina"
       ],
       "resumo": "A merendeira da escola tem quatro braços, mexe quatro panelas de uma vez e conta as crianças na fila todo dia. Ela agarra o narrador com as quatro mãos e puxa pra despensa, fecha a porta e faz 'shhh'; pela fresta, uma coisa comprida e cega entra no refeitório cheirando as cadeiras. Os quatro braços nunca foram pra cozinhar: eram pra esconder quatro crianças de uma vez."
+    },
+    {
+      "data": "2026-12-10",
+      "horario": "18:00",
+      "titulo": "A voz da janela",
+      "shots": "shots16.js",
+      "cenarios": [
+        "quartoVoz"
+      ],
+      "resumo": "Ninguém responde quando chamam o seu nome de noite (a vó dorme de protetor de ouvido, o pai com o rádio no último volume). Às 3h a voz da mãe chama da janela gradeada pedindo pra abrir; o narrador não responde e a mãe aparece na porta do quarto fazendo 'shhh'. A mãe da janela chora e grita 'Corre, filho! Essa aí não sou eu!' e a mãe da porta (Falsa Mãe) sorri com dente demais pra caber na boca, olhos pretos, cresce e estica os braços."
     }
   ]
 }
