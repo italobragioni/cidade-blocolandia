@@ -117,6 +117,16 @@
         "quartoVoz"
       ],
       "resumo": "Ninguém responde quando chamam o seu nome de noite (a vó dorme de protetor de ouvido, o pai com o rádio no último volume). Às 3h a voz da mãe chama da janela gradeada pedindo pra abrir; o narrador não responde e a mãe aparece na porta do quarto fazendo 'shhh'. A mãe da janela chora e grita 'Corre, filho! Essa aí não sou eu!' e a mãe da porta (Falsa Mãe) sorri com dente demais pra caber na boca, olhos pretos, cresce e estica os braços."
+    },
+    {
+      "data": "2026-12-11",
+      "horario": "09:00",
+      "titulo": "Dona Unha conta os pés",
+      "shots": "shots17.js",
+      "cenarios": [
+        "quartoPes"
+      ],
+      "resumo": "Toda criança dorme com os pés pra fora da coberta pra Dona Unha (mora debaixo da cama, olhos amarelos, unha preta comprida) contar; a mãe passa talco pro chulé. Toda noite ela conta um, dois e vai embora. Ontem contou até quatro: o narrador dorme sozinho, e debaixo da coberta do lado dele dois olhos abriram — o Outro, uma cópia cinzenta dele com olhos de pupila vermelha e sorriso de dentes finos."
     }
   ]
 }
