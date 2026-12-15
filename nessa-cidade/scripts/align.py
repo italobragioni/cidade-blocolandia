@@ -1,4 +1,4 @@
-import subprocess,re,json,sys
+import subprocess,re,json,sys,itertools
 import numpy as np
 wav,script,out=sys.argv[1:4]
 lines=[l.strip() for l in open(script) if l.strip()]
@@ -63,19 +63,33 @@ for (a,b),l in zip(cuts,lines):
         if abs((x0+x1)/2-b)<1e-6: e2=x0
     # words with internal pauses: distribute by weight over speech regions inside
     words=l.split()
-    regs=[]; cur=s
-    for x0,x1 in cands:
-        if x0>s and x1<e2: regs.append((cur,x0)); cur=x1
-    regs.append((cur,e2))
-    ww=np.array([max(1,weight(w)) for w in words],float)
-    # map cumulative weight to speech-time
-    rt=sum(r[1]-r[0] for r in regs); cum=np.concatenate([[0],np.cumsum(ww)])/ww.sum()*rt
-    def tmap(v):
-        for r0,r1 in regs:
-            if v<=r1-r0+1e-9: return r0+v
-            v-=r1-r0
-        return regs[-1][1]
-    wl=[{'w':w,'s':round(tmap(cum[i]),3),'e':round(tmap(cum[i+1]),3)} for i,w in enumerate(words)]
+    # pausas internas casadas com a pontuação da frase (vírgula, dois-pontos, reticências): cada trecho entre
+    # pausas casadas é alinhado separadamente, pra legenda não adiantar/atrasar em volta das pausas dramáticas
+    inner=[c for c in cands if c[0]>s and c[1]<e2]
+    punct=[k+1 for k,w in enumerate(words[:-1]) if re.search(r'[.,:;!?…]$',w)]
+    ww=np.array([max(1,weight(w.replace('...',''))) for w in words],float)
+    sp_t=lambda t0,t1: (t1-t0)-sum(max(0,min(y,t1)-max(x,t0)) for x,y in inner)
+    r8=sp_t(s,e2)/ww.sum(); bestc=None
+    for m in range(0,min(len(inner),len(punct))+1):
+        for qs in itertools.combinations(inner,m):
+            for ps in itertools.combinations(punct,m):
+                tb=[s]+[v for q in qs for v in q]+[e2]; wb=[0,*ps,len(words)]
+                segs=[(tb[2*i],tb[2*i+1],wb[i],wb[i+1]) for i in range(m+1)]
+                c=sum((sp_t(t0,t1)-ww[w0:w1].sum()*r8)**2/max(ww[w0:w1].sum()*r8,0.3) for t0,t1,w0,w1 in segs)-9*sum(q[1]-q[0] for q in qs)
+                if bestc is None or c<bestc[0]: bestc=(c,segs)
+    wl=[]
+    for t0,t1,w0,w1 in bestc[1]:
+        regs=[]; cur=t0
+        for x0,x1 in inner:
+            if x0>t0 and x1<t1: regs.append((cur,x0)); cur=x1
+        regs.append((cur,t1)); sw=ww[w0:w1]
+        rt=sum(r[1]-r[0] for r in regs); cum=np.concatenate([[0],np.cumsum(sw)])/sw.sum()*rt
+        def tmap(v):
+            for r0,r1 in regs:
+                if v<=r1-r0+1e-9: return r0+v
+                v-=r1-r0
+            return regs[-1][1]
+        wl+=[{'w':words[w0+i],'s':round(tmap(cum[i]+(1e-6 if i else 0)),3),'e':round(tmap(cum[i+1]),3)} for i in range(w1-w0)]
     # snap: a word that starts right after an internal pause
     res.append({'line':l,'s':round(s,3),'e':round(e2,3),'words':wl})
 json.dump({'duration':T,'lines':res},open(out,'w'),ensure_ascii=False,indent=0)
