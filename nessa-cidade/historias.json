@@ -208,6 +208,17 @@
         "ruaPipa"
       ],
       "resumo": "Ninguém pega pipa caída (o carteiro desvia de bicicleta, a vó tapa o olho do cachorro). Cai uma vermelha no portão do narrador, ele pega e a linha ainda está esticada até a nuvem; a linha puxa de volta e ele sai do chão. Na nuvem está o Pescador (gigante rosa de 3 olhos amarelos, chapéu de palha com tênis de criança pendurados) enrolando o carretel: a pipa nunca tinha caído, era a isca. No fim, a pipa amarela está na rua de novo com o tênis dele do lado."
+    },
+    {
+      "data": "2026-12-18",
+      "horario": "19:00",
+      "titulo": "O carro do ovo",
+      "shots": "shots26.js",
+      "cenarios": [
+        "ruaOvo",
+        "quartoOvo"
+      ],
+      "resumo": "Ninguém compra do carro do ovo (todo mundo fecha a janela às seis; a vó apaga a luz e põe a placa VIAJEI). O narrador compra trinta ovos por um real; de madrugada a caixa está quente e os ovos respiram, racham e abrem olhos. O carro para na porta dele e quem dirige é a Dona Choca (galinha gigante branca de bobes cor-de-rosa, bico cheio de dentes), a mãe dos ovos: ela nunca vendeu ovo, procurava uma babá. No fim ele está no teto do carro, junto dos ovos."
     }
   ]
 }
